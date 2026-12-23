@@ -16,13 +16,15 @@ export interface Props {
   route: string;
   /** Page id override (CMS templates). */
   pageId?: string;
+  /** Interaction data key override when a page reuses another page's animation template. */
+  interactionKey?: string;
   title?: string;
   description?: string;
   noindex?: boolean;
   /** Images to fetch early (the page's largest first-screen image). `small` is a lighter copy used below 768px. */
   preloadImages?: (string | { href: string; small?: string; selector?: string })[];
 }
-const { route, pageId, title = "", noindex = false, preloadImages = [] } = Astro.props;
+const { route, pageId, interactionKey, title = "", noindex = false, preloadImages = [] } = Astro.props;
 const description = Astro.props.description || theme.description;
 const ids = pageIds as Record<string, string>;
 const wfPage = pageId ?? ids[route] ?? "";
@@ -35,7 +37,7 @@ const headCss =
 // Interaction data for this page only (src/data/ix/; CMS pages share their template's file).
 const ixFiles = import.meta.glob<string>("../data/ix/*.json", { query: "?raw", import: "default", eager: true });
 const cmsKey = Object.entries(site.cms as Record<string, string>).find(([prefix]) => route.startsWith(prefix))?.[1];
-const ixKey = cmsKey ?? key;
+const ixKey = interactionKey ?? cmsKey ?? key;
 const ixJson = (ixFiles[`../data/ix/${ixKey}.json`] ?? '{"ix2":{"events":{},"actionLists":{}},"ix3":{"interactions":[],"timelines":[]}}').replace(/</g, "\\u003c");
 const fullTitle = title ? `${title} - ${theme.siteName}` : theme.homeTitle || theme.siteName;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? theme.siteUrl).href;
