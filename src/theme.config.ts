@@ -23,10 +23,10 @@ export interface ThemeConfig {
 }
 
 export const theme: ThemeConfig = {
-  siteUrl: "https://kais-astro.flowmance.com",
-  siteName: "Kai",
-  homeTitle: "Kai - Digital Designer Portfolio",
-  description: "KAI is a refined portfolio theme built for creators who value clarity, precision and strong visual impact.",
+  siteUrl: "https://estelaparetas.es",
+  siteName: "Estela Paretas",
+  homeTitle: "Estela Paretas | Diseño Web en A Coruña",
+  description: "Estela Paretas, diseñadora web WordPress y SEO local en A Coruña. Portfolio, proceso y casos reales de diseño web que saben a gloria. ¿Hablemos!",
   smoothScroll: true,
   lenis: { lerp: 0.06, wheelMultiplier: 1 },
   buyUrl: "",
