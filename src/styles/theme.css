@@ -1,0 +1,92 @@
+﻿/* Additions to the original stylesheet (kept minimal). */
+/* Keep animated and oversized home-page artwork from creating horizontal page scroll. */
+html { overflow-x: clip; }
+body { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html.lenis, html.lenis body { height: auto; }
+}
+/* Video lightbox (replaces Webflow's lightbox runtime). */
+.mono-lightbox { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.9); }
+.mono-lightbox iframe { width: min(90vw, 160vh); aspect-ratio: 16 / 9; border: 0; }
+.mono-lightbox button { position: absolute; top: 16px; right: 20px; font-size: 40px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; }
+/* Screen-reader-only text (added next to split text; invisible). */
+.mono-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Lenis (smooth scroll) base rules. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+/* Webflow Ecommerce: the live site hides "Buy Now" (checkout off); same here. */
+.w-commerce-commercebuynowbutton { display: none; }
+/* One-colour drawings (arrows, signature, social icons, round text badge) take the main colour: the picture is the mask, the
+   colour comes from --colors--first-color. To show a picture in its own colours, save it under another file name. */
+img:is([src$="/scribbble.webp"], [src$="/sing.webp"], [src$="/insta.webp"], [src$="/x.webp"], [src$="/li.webp"], [src$="/right-down-2.webp"]) {
+  background-color: var(--colors--first-color);
+  object-position: -9999px 0;
+  -webkit-mask: var(--ink) center / 100% 100% no-repeat;
+  mask: var(--ink) center / 100% 100% no-repeat;
+}
+img[src$="/scribbble.webp"] { --ink: url("/assets/images/scribbble.webp"); }
+img[src$="/sing.webp"] { --ink: url("/assets/images/sing-500.png"); }
+img[src$="/insta.webp"] { --ink: url("/assets/images/insta.webp"); }
+img[src$="/x.webp"] { --ink: url("/assets/images/x.webp"); }
+img[src$="/li.webp"] { --ink: url("/assets/images/li.webp"); }
+img[src$="/right-down-2.webp"] { --ink: url("/assets/images/right-down-2.webp"); }
+.circle-text {
+  background-color: var(--brand--magenta);
+  background-image: none;
+  -webkit-mask: url("/assets/images/circle.webp") center / cover no-repeat;
+  mask: url("/assets/images/circle.webp") center / cover no-repeat;
+}
+/* still loaded late, like the other large backgrounds (src/data/lazy-bg.json) */
+html.mono-lazy-bg .circle-text:not(.mono-bg) { background-color: transparent; -webkit-mask-image: none; mask-image: none; }
+/* "Let's Talk" stays on one line and inside the screen at every width (the cap only acts below 346px and from 480 to 627px) */
+.logo-animation-full .name-heading.white { white-space: nowrap; }
+@media screen and (max-width: 767px) { .logo-animation-full .name-heading.white { font-size: min(var(--footer-title), 25.5vw); } }
+
+/* Isotipo personal en la navegación, adaptable a pantallas pequeñas. */
+.brand-isotype { display: block; width: clamp(36px, 4vw, 52px); height: auto; aspect-ratio: 1; object-fit: contain; }
+@media screen and (max-width: 479px) { .brand-isotype { width: 36px; } }
+
+/* Tighter portrait crop on smaller screens so the face reads clearly. */
+@media screen and (max-width: 767px) {
+  .author-image {
+    width: 145%;
+    height: 145%;
+    max-width: none;
+    left: -22.5%;
+    top: -22.5%;
+    object-position: center 38%;
+  }
+}
+
+/* Keep the longer home projects heading within the viewport. */
+.small-title.big.home-projects-title {
+  font-size: clamp(2.4rem, 12vw, 20rem);
+}
+
+
+/* Accent magenta in the main points of interaction and navigation. */
+.navigation-top .hamburger-line { background-color: var(--brand--magenta); }
+.button-big-line-overlay { background-color: var(--brand--magenta); }
+.number-small-btn { color: var(--brand--white); opacity: 1; }
+.email-link {
+  color: var(--brand--magenta);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: .2em;
+}
+.email-link:hover { color: var(--brand--burgundy); }
+.kllapa { color: var(--brand--magenta); }
+.button {
+  background-color: var(--brand--magenta);
+  color: var(--brand--white);
+}
+.button:focus-visible, .email-link:focus-visible, .button-link:focus-visible {
+  outline: 2px solid var(--brand--magenta);
+  outline-offset: 4px;
+}
+::selection { color: var(--brand--white); background: var(--brand--magenta); }
+.footer-animation-reserve { display: none !important; }
+

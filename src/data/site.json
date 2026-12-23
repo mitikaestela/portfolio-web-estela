@@ -1,0 +1,9 @@
+{
+ "siteId": "69b414d8042ee424411250da",
+ "favicon": "/assets/images/isotipo-estela-paretas.png",
+ "touchIcon": "/assets/images/isotipo-estela-paretas.png",
+ "bodyClass": "",
+ "cms": {
+  "/project/": "projects"
+ }
+}
