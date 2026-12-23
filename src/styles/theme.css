@@ -69,7 +69,7 @@ html.mono-lazy-bg .circle-text:not(.mono-bg) { background-color: transparent; -w
 
 /* Accent magenta in the main points of interaction and navigation. */
 .navigation-top .hamburger-line { background-color: var(--brand--magenta); }
-.button-big-line-overlay { background-color: var(--brand--magenta); }
+.button-big-line-overlay { background-color: var(--brand--white); }
 .number-small-btn { color: var(--brand--white); opacity: 1; }
 .email-link {
   color: var(--brand--magenta);
