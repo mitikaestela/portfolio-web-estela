@@ -1,4 +1,8 @@
-# Kai's: Astro theme
+# Portfolio Web Estela
+
+Portfolio Web | Diseño Web en A Coruña | Estela Paretas - Especialista en WordPress
+
+## Base del tema Astro
 
 A bold one-person portfolio theme in ultramarine and stone: giant condensed type, curved section edges and a full-screen slide-in menu. Built with Astro 7, static output, no UI framework at runtime.
 
@@ -117,4 +121,4 @@ Set `siteUrl` in `src/theme.config.ts` to your domain before the build.
 
 ## Licence
 
-See `LICENSE` (Flowmance License Agreement).
+See `LICENSE` (Flowmance License Agreement).
